@@ -31,3 +31,16 @@ It can help with **6 types of problems** and knows about **23 different faults**
 | Storage | Disk is full or the laptop won't start up |
 | Keyboard & touchpad | Keys or touchpad stopped working |
 
+
+## How we set up the problem
+
+We described the problem in terms of what the system knows, what it can do, and what it's trying to reach:
+
+| Term | What it means in our project |
+|---|---|
+| **State** | Everything we know so far: the user's yes/no answers, plus anything we worked out from them |
+| **Actions** | Ask the user a question, or use a rule when all its conditions are true |
+| **Goal** | Find out what's wrong with the laptop and tell the user how to fix it |
+| **Knowledge** | Facts and IF–THEN rules, saved in `data/rules.json` |
+| **Reasoning** | Backward chaining picks the questions, forward chaining works out the answer |
+
