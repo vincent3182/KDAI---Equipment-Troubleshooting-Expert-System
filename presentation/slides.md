@@ -78,3 +78,19 @@ Our rules don't just jump straight to an answer. They build up step by step:
 | 4 | **R2** | Try a different charger (the recommendation) |
 
 **17 of our 23 diagnoses** are built up through a middle step like this.
+
+
+---
+
+## How the system works: 5 steps
+
+| Step | What happens | File |
+|---|---|---|
+| 1 | The user picks a type of problem | `main.py` |
+| 2 | Backward chaining asks only the questions it needs | `backward_chaining.py` |
+| 3 | Forward chaining works out new facts from the answers | `forward_chaining.py` |
+| 4 | Find the diagnoses, sort out any conflicts, pick the most urgent | `forward_chaining.py` |
+| 5 | Show the cause, the fix and the explanation | `explanation.py` |
+
+`expert_system.py` runs the 5 steps in order. `knowledge_base.py` loads and checks the rules.
+
