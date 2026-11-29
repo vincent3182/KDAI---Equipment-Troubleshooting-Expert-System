@@ -6,7 +6,7 @@ Equipment Troubleshooting Expert System - Vincent,  Laurentiu
 
 ## Project overview
 
-An expert system that's rule-based that daignoses common laptop faults. The user chooses the problem, answers yes/no quesetions which the system works out the most likely cause, recommends the next steps and explains what rules leds to its conclussion.
+An expert system that's rule-based that diagnoses common laptop faults. The user chooses the problem, answers yes/no quesetions which the system works out the most likely cause, recommends the next steps and explains what rules leds to its conclussion.
 
 The system uses a knowledge base of 70+ rules which span across six problem areas. Backward chaining is used to figure out what questions to ask, and forward chaining to create a verdict from the asnwers.
 
@@ -18,25 +18,54 @@ The system uses a knowledge base of 70+ rules which span across six problem area
 * **Conflict resolution:** if two findings contradict each other, the one backed by stronger evidence is kept
 * **Explanation:** every rule that fired is shown in plain English
 
+## Knowledge Base
+
+The knowledge base is stored in `data/rules.json` and has five parts:
+ 
+* **Areas:** the six problem areas the user can choose from: power, display, network, performance, storage, and audio/input
+* **Questions:** yes/no questions the user answers. A "yes" adds that fact to what the system knows
+* **Rules:** IF all the facts in a rule's `"if"` list are known, THEN its `"then"` fact is added
+* **Diagnoses:** the final answers. Each one has a cause, a priority and a `conflicts_with` list
+* **Recommendations:** the advice shown to the user, reached through their own rules.
+
+**Size:** 48 questions, 71 rules, 23 diagnoses and 24 recommendations.
+
+ 
+| Area | Questions | Rules | Diagnoses |
+|---|---|---|---|
+| Power | 11 | 9 | 4 |
+| Display | 8 | 7 | 4 |
+| Network | 8 | 8 | 5 |
+| Performance | 6 | 4 | 2 |
+| Storage | 6 | 6 | 3 |
+| Audio/input | 9 | 11 | 5 |
+ 
+**How the rules work:**
+ 
+* **Chains:** rules link up in steps of question → finding → diagnosis → recommendation. For example: won't turn on + charger plugged in + charging light off → no power reaching the laptop (P2) → + the socket works for other devices → faulty charger (P3) → replace the charger (R2)
+* **AND:** every condition in a rule must be known before it fires
+* **OR:** two rules with the same conclusion give two routes to it. For example, P3 and P4 both conclude `faulty_charger`
+* **Rule IDs:** P (power), D (display), N (network), S (performance), T (storage) and A (audio/input) for findings and diagnoses, and R for recommendations
+**Priorities:**
+ 
+* Every diagnosis has a priority from 1 to 5, and the most urgent is shown first
+* More than one diagnosis can be found at once
+* Safety risks rank highest: a swollen battery is 5 (fire risk), and water damage and a failing drive are 4
+**Conflicts (`conflicts_with`):**
+ 
+* A diagnosis can list facts that contradict it. For example, `flat_battery` conflicts with `laptop_has_power`
+* If both are found, the one with **stronger evidence** is kept. Evidence strength is the number of conditions in the rule that concluded it
+* If the evidence is equal, both are kept and the user is warned that the system could not decide
+**Validation:** `validate_knowledge_base` checks that:
+ 
+* every rule condition is a question or another rule's conclusion
+* no question is also concluded by a rule
+* every diagnosis and recommendation can be reached by a rule
+* every `conflicts_with` name exists
+* every rule ID is unique
 
 
 
-
-## Required packages
+## Required Packages
 
 The system uses Python's standard library. The only package needed is pytest, for running the tests
-
-
-## Installation
-
-You need **Python 3** installed.
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/vincent3182/KDAI---Equipment-Troubleshooting-Expert-System.git
-   cd KDAI---Equipment-Troubleshooting-Expert-System
-   ```
-2. Install pytest (only needed to run the tests):
-   ```bash
-   python3 -m pip install -r requirements.txt
-   ```
