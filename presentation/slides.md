@@ -170,3 +170,28 @@ Pick **1 (Power)**, then answer: **y, n, y, y, y**, and **n** to the rest.
 - **100%** got the right diagnosis
 - **5.5** questions asked on average (9 at most)
 
+---
+
+## What we would improve
+
+- **Only yes or no:** users can't say "not sure". We could add certainty levels so the system can handle uncertain answers.
+- **Asks about the whole area:** it checks every fault in the chosen area. Asking about the most urgent faults first and stopping early would cut down the questions.
+- **Simple evidence score:** "stronger evidence" just means the rule with more conditions. Giving each rule its own weight would be fairer.
+- **Only tested with pretend users:** the next step would be testing it with real people and real broken laptops.
+
+
+---
+
+## Who did what
+
+| Vincent | Laurentiu | Both |
+|---|---|---|
+| Knowledge base (71 rules, 6 areas) | Backward chaining | Proposal |
+| Loading and checking the rules | Explanation | README |
+| Forward chaining | Expert system (joining the steps) | Report |
+| Priorities and conflict resolution | Command-line interface | Presentation |
+| Forward chaining and knowledge base tests | Backward chaining and scenario tests | |
+
+**Use of AI:** we used Claude (an AI assistant) to help explain concepts, plan the work and suggest code. We typed, tested and committed everything ourselves, and we can explain every line. This is also stated in our README and report.
+
+# Thank you! Any questions?
