@@ -117,3 +117,27 @@ So the user only answers **5.5 questions on average**, instead of all 48.
 
 Example: if the user says "on battery only" **and** "the lights come on":
 `Note: Dropped flat_battery: laptop_has_power has stronger evidence.`
+
+
+---
+
+## Step 5: Every answer explains itself
+
+The system shows **why** it reached its answer, rule by rule:
+
+```text
+Likely cause:
+  The charger is probably faulty: the wall socket works, but no power reaches the laptop.
+
+What to do:
+  - Try a different compatible charger. If that works, replace the original charger.
+
+How I reached this answer:
+Step 1. Rule P2: because
+   - You said YES to "Does the laptop fail to turn on...?"
+   - You said YES to "Is the charger plugged in...?"
+   - You said YES to "Is the charging light off?"
+   so we concluded: no power reaching laptop
+Step 2. Rule P3: because ...
+```
+
