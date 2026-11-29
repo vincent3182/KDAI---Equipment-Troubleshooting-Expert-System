@@ -140,3 +140,43 @@ python3 -m tests.test_scenarios
 > **Note:** use the commands above rather than the VS Code ▷ Run button. The Run button starts Python inside the `src` folder, so imports like `from src.expert_system import diagnose` fail with `ModuleNotFoundError: No module named 'src'`.
 
 
+## Example output
+
+Choosing **1 (power)** and answering as someone whose charger is broken:
+
+```text
+==================================================
+RESULTS
+==================================================
+
+Likely cause:
+  The charger is probably faulty: the wall socket works, but no power reaches the laptop.
+
+What to do:
+  - Try a different compatible charger. If that works, replace the original charger.
+
+Questions asked: 9
+
+How I reached this answer:
+
+Step 1. Rule P2: because
+   - You said YES to "Does the laptop fail to turn on when you press the power button?"
+   - You said YES to "Is the charger plugged into both the laptop and the wall socket?"
+   - You said YES to "Is the charging light (on the laptop or the charger) off?"
+   so we concluded: no power reaching laptop
+
+Step 2. Rule P3: because
+   - no power reaching laptop
+   - You said YES to "Does another device (like a phone charger) work in the same wall socket?"
+   so we concluded: The charger is probably faulty: the wall socket works, but no power reaches the laptop.
+
+Step 3. Rule R2: because
+   - The charger is probably faulty: the wall socket works, but no power reaches the laptop.
+   so we concluded: recommend replace charger
+```
+
+When two findings contradict each other, the system also explains which one it dropped, for example:
+
+```text
+Note: Dropped flat_battery: laptop_has_power has stronger evidence.
+```
