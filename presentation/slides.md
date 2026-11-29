@@ -44,3 +44,22 @@ We described the problem in terms of what the system knows, what it can do, and 
 | **Knowledge** | Facts and IF–THEN rules, saved in `data/rules.json` |
 | **Reasoning** | Backward chaining picks the questions, forward chaining works out the answer |
 
+## The knowledge base
+
+Everything the system knows is saved in one file: `data/rules.json`
+
+- **71** IF–THEN rules
+- **48** yes/no questions
+- **23** diagnoses (things that can be wrong)
+- **24** recommendations (how to fix them)
+
+A rule looks like this:
+
+```json
+{"id": "P3",
+ "if": ["no_power_reaching_laptop", "socket_works_for_other_devices"],
+ "then": "faulty_charger"}
+```
+
+Each diagnosis also has a **priority** (1–5, how urgent it is) and a list of facts it **conflicts with**.
+
