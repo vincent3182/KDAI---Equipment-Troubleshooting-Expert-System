@@ -21,3 +21,18 @@ This report explains how we set up the problem, how the knowledge is stored, how
 ## 3. Knowledge base design
 
 *TODO ()*
+
+
+## 4. Backward chaining: choosing the questions
+
+We use **backward chaining** to decide which questions to ask. It's goal-driven: instead of asking every question, it starts from a possible diagnosis and works backwards through the rules to find only the questions that could prove it.
+
+For each diagnosis in the chosen area, the `backward_chain` function looks for a rule that concludes it and tries to prove each of that rule's conditions. If a condition is itself the conclusion of another rule, the function calls itself on that condition (recursion). If the condition is a question, it asks the user. If one rule fails, it tries the next rule with the same conclusion.
+
+We made three design decisions to keep the number of questions low:
+
+- **A shared notebook of answers.** Every answer is saved in a dictionary that all the diagnoses share. Before asking anything, the function checks the notebook, so the same question is never asked twice, even if several diagnoses need it.
+- **Stop at the first "no".** All conditions in a rule must be true, so as soon as one answer is "no", there is no point checking the rest of that rule. The function stops and moves on to the next rule.
+- **Only the chosen area.** The user picks an area first, so the system only tries to prove the diagnoses in that area, not all 23.
+
+Together these mean the user answers 5.5 questions on average instead of 48.
