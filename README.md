@@ -180,3 +180,22 @@ When two findings contradict each other, the system also explains which one it d
 ```text
 Note: Dropped flat_battery: laptop_has_power has stronger evidence.
 ```
+
+## Testing and evaluation
+
+There are **24 automated tests** (run with `python3 -m pytest -v`), and all of them pass:
+
+| Test file | What it checks | Tests |
+|---|---|---|
+| `tests/test_backward_chaining.py` | questions are asked and saved, never asked twice, chains are followed, and checking stops after the first "no" | 7 |
+| `tests/test_forward_chaining.py` | rules fire in chains, the user's answers aren't changed, priorities, recommendations and conflict resolution | 8 |
+| `tests/test_knowledge_base.py` | the validator finds no mistakes in our rules, and catches typos, repeated IDs and unreachable diagnoses | 6 |
+| `tests/test_scenarios.py` | the whole system, run with 24 pretend users | 3 |
+
+**Scenario results** (`python3 -m tests.test_scenarios`): 24 pretend users, one for each of the 23 diagnoses plus one who answers "no" to everything.
+
+| Measure | Result |
+|---|---|
+| Correct diagnosis | **24 / 24 (100%)** |
+| Average questions asked | **5.5** |
+| Most questions asked | **9** (faulty charger) |
