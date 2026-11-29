@@ -152,4 +152,21 @@ Let's fix a laptop that won't turn on.
 
 Pick **1 (Power)**, then answer: **y, n, y, y, y**, and **n** to the rest.
 
-<
+
+---
+
+## Testing: how we know it works
+
+**24 automated tests** (pytest), all passing:
+
+| Test file | What it checks | Tests |
+|---|---|---|
+| `test_backward_chaining.py` | questions are asked correctly, never twice, and it stops early | 7 |
+| `test_forward_chaining.py` | rules chain, priorities, conflicts | 8 |
+| `test_knowledge_base.py` | the checker spots mistakes in the rules | 6 |
+| `test_scenarios.py` | the whole system with 24 pretend users | 3 |
+
+**Results with 24 pretend users** (one for every fault, plus one who says no to everything):
+- **100%** got the right diagnosis
+- **5.5** questions asked on average (9 at most)
+
