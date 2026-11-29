@@ -107,3 +107,13 @@ The system starts from a **possible fault** and works backwards to see which que
 
 So the user only answers **5.5 questions on average**, instead of all 48.
 
+---
+
+## Steps 3 and 4: Forward chaining (working out the answer)
+
+- **Forward chaining:** start from the user's "yes" answers and keep using every rule that fits, until nothing new can be worked out. Every rule that fires is written down in order.
+- **Priority:** each diagnosis has a priority from 1 to 5. If more than one is found, the most urgent one comes first.
+- **Conflicts:** if two findings contradict each other, we keep the one with **stronger evidence** (the rule with more conditions). If it's a tie, we keep both.
+
+Example: if the user says "on battery only" **and** "the lights come on":
+`Note: Dropped flat_battery: laptop_has_power has stronger evidence.`
