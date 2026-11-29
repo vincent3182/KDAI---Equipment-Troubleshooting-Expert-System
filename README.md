@@ -199,3 +199,16 @@ There are **24 automated tests** (run with `python3 -m pytest -v`), and all of t
 | Correct diagnosis | **24 / 24 (100%)** |
 | Average questions asked | **5.5** |
 | Most questions asked | **9** (faulty charger) |
+
+
+## Team contributions
+
+| Vincent Mikalauskas | Laurentiu Codreanu | Both |
+|---|---|---|
+| Knowledge base (`data/rules.json`): 71 rules across 6 areas | Backward chaining (`src/backward_chaining.py`) | Project proposal |
+| Loading and validating the knowledge base (`src/knowledge_base.py`) | Explanation of fired rules (`src/explanation.py`) | README |
+| Forward chaining, diagnoses and recommendations (`src/forward_chaining.py`) | Expert system pipeline (`src/expert_system.py`) | Report |
+| Priorities and conflict resolution (`src/forward_chaining.py`) | Command-line interface (`src/main.py`) | Presentation slides |
+| Tests for forward chaining and the knowledge base | Tests for backward chaining and whole-system scenarios | |
+
+The full history of who wrote what is in the Git commit log.
