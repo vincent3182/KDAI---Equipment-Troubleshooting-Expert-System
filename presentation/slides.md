@@ -141,3 +141,15 @@ Step 1. Rule P2: because
 Step 2. Rule P3: because ...
 ```
 
+
+---
+
+# Live demo
+
+Let's fix a laptop that won't turn on.
+
+`python3 -m src.main`
+
+Pick **1 (Power)**, then answer: **y, n, y, y, y**, and **n** to the rest.
+
+<
