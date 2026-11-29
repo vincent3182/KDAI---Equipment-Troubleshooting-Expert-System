@@ -64,8 +64,40 @@ The knowledge base is stored in `data/rules.json` and has five parts:
 * every `conflicts_with` name exists
 * every rule ID is unique
 
-
+## System architecture
+ 
+The system works in five steps:
+ 
+1. **Choose an area:** the user picks a problem area from the menu
+2. **Ask questions (backward chaining):** for each diagnosis in that area, highest priority first, the system works back through the rules and asks only the questions it needs
+3. **Work out what follows (forward chaining):** the "yes" answers are run through the rules, and every rule that fires is recorded
+4. **Ask follow-up questions (backward chaining):** extra questions some recommendations need, such as the laptop's age
+5. **Resolve conflicts and explain:** forward chaining runs again, conflicting diagnoses are resolved, and the fired rules are turned into an explanation
+**Which file does what:**
+ 
+| File | Job |
+|---|---|
+| `data/rules.json` | The knowledge base: questions, rules, diagnoses and recommendations |
+| `src/knowledge_base.py` | Loads `rules.json` and checks it for mistakes |
+| `src/backward_chaining.py` | Decides which questions to ask |
+| `src/forward_chaining.py` | Forward chaining with a rule trace, finds diagnoses and recommendations, and resolves conflicts |
+| `src/expert_system.py` | Joins everything into the five steps |
+| `src/explanation.py` | Turns the fired rules into a plain-English explanation |
+| `src/main.py` | The command-line menu the user interacts with |
+ 
+```mermaid
+flowchart LR
+    U[User] --> M[main.py]
+    M --> E[expert_system.py]
+    E --> B[backward_chaining.py]
+    E --> F[forward_chaining.py]
+    E --> X[explanation.py]
+    B --> K[knowledge_base.py]
+    F --> K
+    K --> J[(data/rules.json)]
+```
 
 ## Required Packages
 
 The system uses Python's standard library. The only package needed is pytest, for running the tests
+
