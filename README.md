@@ -115,3 +115,28 @@ You need **Python 3** installed.
    ```bash
    python3 -m pip install -r requirements.txt
    ```
+
+
+## How to run
+
+Run all commands from the main project folder.
+
+**Run the expert system:**
+```bash
+python3 -m src.main
+```
+Pick a problem area by typing its number, then answer each question with `y` or `n`.
+
+**Run the tests:**
+```bash
+python3 -m pytest -v
+```
+
+**Show the evaluation table** (accuracy and average questions asked):
+```bash
+python3 -m tests.test_scenarios
+```
+
+> **Note:** use the commands above rather than the VS Code ▷ Run button. The Run button starts Python inside the `src` folder, so imports like `from src.expert_system import diagnose` fail with `ModuleNotFoundError: No module named 'src'`.
+
+
