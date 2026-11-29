@@ -25,3 +25,18 @@ The system uses a knowledge base of 70+ rules which span across six problem area
 ## Required packages
 
 The system uses Python's standard library. The only package needed is pytest, for running the tests
+
+
+## Installation
+
+You need **Python 3** installed.
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/vincent3182/KDAI---Equipment-Troubleshooting-Expert-System.git
+   cd KDAI---Equipment-Troubleshooting-Expert-System
+   ```
+2. Install pytest (only needed to run the tests):
+   ```bash
+   python3 -m pip install -r requirements.txt
+   ```
