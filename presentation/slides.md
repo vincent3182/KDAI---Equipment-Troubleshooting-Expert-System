@@ -78,3 +78,12 @@ Our rules don't just jump straight to an answer. They build up step by step:
 | 4 | **R2** | Try a different charger (the recommendation) |
 
 **17 of our 23 diagnoses** are built up through a middle step like this.
+
+## Steps 3 and 4: Forward chaining (working out the answer)
+
+- **Forward chaining:** start from the user's "yes" answers and keep using every rule that fits, until nothing new can be worked out. Every rule that fires is written down in order.
+- **Priority:** each diagnosis has a priority from 1 to 5. If more than one is found, the most urgent one comes first.
+- **Conflicts:** if two findings contradict each other, we keep the one with **stronger evidence** (the rule with more conditions). If it's a tie, we keep both.
+
+Example: if the user says "on battery only" **and** "the lights come on":
+`Note: Dropped flat_battery: laptop_has_power has stronger evidence.`
