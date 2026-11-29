@@ -12,3 +12,12 @@ Our project is a **rule-based expert system** that diagnoses common laptop probl
 We chose a rule-based approach because troubleshooting knowledge is naturally written as IF–THEN rules. For example: *if the laptop won't turn on, the charger is plugged in and the charging light is off, then no power is reaching the laptop.* Rules are also easy to read, check and explain, which matters because the user should be able to see why the system gave its answer.
 
 This report explains how we set up the problem, how the knowledge is stored, how the system reasons, how we tested it, the challenges we faced, and what we would improve.
+
+
+## 2. Problem formulation (AIMA approach)
+
+*TODO ()*
+
+## 3. Knowledge base design
+
+*TODO ()*
