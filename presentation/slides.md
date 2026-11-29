@@ -94,3 +94,16 @@ Our rules don't just jump straight to an answer. They build up step by step:
 
 `expert_system.py` runs the 5 steps in order. `knowledge_base.py` loads and checks the rules.
 
+
+---
+
+## Step 2: Backward chaining (choosing the questions)
+
+The system starts from a **possible fault** and works backwards to see which questions would prove it.
+
+- **Only asks what it needs:** for each possible fault, it follows the rules back to the questions
+- **Never asks twice:** every answer is saved, so if two faults need the same question, it's only asked once
+- **Stops early:** as soon as one answer is "no", it stops checking that rule
+
+So the user only answers **5.5 questions on average**, instead of all 48.
+
