@@ -63,3 +63,17 @@ A rule looks like this:
 
 Each diagnosis also has a **priority** (1–5, how urgent it is) and a list of facts it **conflicts with**.
 
+---
+
+## Rules build on each other
+
+Our rules don't just jump straight to an answer. They build up step by step:
+
+| Step | Rule | What we now know |
+|---|---|---|
+| 1 | (user's answers) | Won't turn on, charger plugged in, charging light off, socket works |
+| 2 | **P2** | No power is reaching the laptop |
+| 3 | **P3** | The charger is faulty (the diagnosis) |
+| 4 | **R2** | Try a different charger (the recommendation) |
+
+**17 of our 23 diagnoses** are built up through a middle step like this.
