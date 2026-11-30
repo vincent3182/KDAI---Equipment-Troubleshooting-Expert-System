@@ -77,3 +77,19 @@ TODO Section 7: testing and evaluation
 ---
 TODO Section 8a: challenges
 ---
+
+**Vincent**
+
+- **Turning one-step rules into real chains.** Our first rules mostly went straight from questions to a diagnosis. After the proposal feedback, I redesigned them so they build up through in-between findings, which meant planning the rules for each area much more carefully.
+- **Keeping fact names consistent.** A rule only connects to another rule if the fact names match exactly, and with 71 rules one typo would silently break a chain. This is why I wrote the validator, which checks every name.
+- **Choosing how to resolve conflicts.** We had to decide how the system should pick between two contradicting findings. We chose evidence strength (the number of conditions) because it's simple to explain and test, even though it isn't perfect.
+
+
+## 9. Limitations and future work
+
+- **Yes or no only.** Users can't answer "not sure", and every rule is treated as 100% certain. Adding certainty factors would let the system handle uncertain answers and give a confidence level with each diagnosis.
+- **It asks about the whole area.** The system tries to prove every diagnosis in the chosen area, so some cases need up to 9 questions. Asking about the most urgent diagnoses first and stopping once one is proven would reduce the number of questions.
+- **Only the top diagnosis is shown.** Several diagnoses can be found at once, but only the most urgent one's cause is shown to the user.
+- **Simple evidence score.** Evidence strength just counts conditions, so a rule with more conditions always wins, even if a shorter rule is more reliable. Giving each rule its own weight would be fairer.
+- **No loop check.** Our rules currently contain no loops, but the validator doesn't check for them. If someone added rules where A needs B and B needs A, backward chaining would recurse forever.
+- **Tested with pretend users only.** The next step would be testing the system with real people and real faulty laptops, and adding more areas, such as printers or software problems.
