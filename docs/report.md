@@ -71,7 +71,20 @@ Once the questions are answered, we use **forward chaining** to work out every c
 **Conflict resolution.** Sometimes two findings contradict each other, for example when a user's answers support both `flat_battery` and `laptop_has_power`. To decide which to keep, we compare their **evidence strength**: the number of conditions in the rule that concluded each one. A rule that needed more matching answers is stronger evidence. The stronger one is kept and the other is dropped, and if it's a tie, both are kept. Either way the user is shown a note explaining what happened, for example: *"Dropped flat_battery: laptop_has_power has stronger evidence."*
 
 ---
-TODO. Section 6: explanation and system pipeline
+
+## 6. Explanation and the full pipeline
+
+An expert system should be able to explain its answers, not just give them. Because forward chaining records which rules fired, `explanation.py` can turn each one into plain English. For each rule, it shows the questions the user said yes to (using the question text from the knowledge base) and what the system concluded. Diagnoses are shown with their cause sentence instead of their internal name. This lets the user check the reasoning step by step.
+
+`expert_system.py` joins all the parts into our five-step pipeline:
+
+1. The user picks a problem area (`main.py`)
+2. Backward chaining asks the questions (`backward_chaining.py`)
+3. Forward chaining works out new facts from the "yes" answers (`forward_chaining.py`)
+4. Diagnoses are found, conflicts are resolved, and the most urgent diagnosis is picked (`forward_chaining.py`)
+5. The cause, the recommendations and the explanation are shown (`explanation.py`, `main.py`)
+
+We kept each step in its own file so that the two of us could work on different parts at the same time, and so that each part could be tested on its own. The `diagnose` function takes the "ask" function as an input. In the real program this is the user typing y/n, and in the tests it's a pretend user, so the whole system can be tested automatically.
 ---
 TODO Section 7: testing and evaluation
 ---
