@@ -212,3 +212,14 @@ There are **24 automated tests** (run with `python3 -m pytest -v`), and all of t
 | Tests for forward chaining and the knowledge base | Tests for backward chaining and whole-system scenarios | |
 
 The full history of who wrote what is in the Git commit log.
+
+
+## Use of AI tools
+
+We used Claude (an AI assistant by Anthropic) as a support tool during this project. We used it to:
+
+- explain concepts such as backward and forward chaining
+- help plan the project and split the work
+- explain code concepts
+
+We typed, ran, tested and committed all of the work ourselves, and checked that we understand and can explain every part of it.
