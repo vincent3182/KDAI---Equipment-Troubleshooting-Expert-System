@@ -136,3 +136,12 @@ The 100% result shows that every diagnosis can be reached and that the system do
 - **Simple evidence score.** Evidence strength just counts conditions, so a rule with more conditions always wins, even if a shorter rule is more reliable. Giving each rule its own weight would be fairer.
 - **No loop check.** Our rules currently contain no loops, but the validator doesn't check for them. If someone added rules where A needs B and B needs A, backward chaining would recurse forever.
 - **Tested with pretend users only.** The next step would be testing the system with real people and real faulty laptops, and adding more areas, such as printers or software problems.
+
+
+## 10. Conclusion
+
+We built a working rule-based expert system that diagnoses 23 laptop faults across 6 areas. It combines backward chaining, to ask only the questions it needs, with forward chaining, to work out every conclusion. It uses priorities and conflict resolution to pick the best answer, and explains every step in plain English. In testing, it diagnosed all 24 scenarios correctly with an average of 5.5 questions. The project helped us understand how knowledge representation and different reasoning methods fit together in a real AI system.
+
+## Use of AI tools
+
+We used Claude (an AI assistant by Anthropic) as a support tool to explain concepts, help plan the work, and explain code concepts. We typed, ran, tested and committed all of the work ourselves, and we can explain every part of it.
