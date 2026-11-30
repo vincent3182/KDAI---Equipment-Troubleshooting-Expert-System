@@ -70,7 +70,7 @@ Once the questions are answered, we use **forward chaining** to work out every c
 
 **Conflict resolution.** Sometimes two findings contradict each other, for example when a user's answers support both `flat_battery` and `laptop_has_power`. To decide which to keep, we compare their **evidence strength**: the number of conditions in the rule that concluded each one. A rule that needed more matching answers is stronger evidence. The stronger one is kept and the other is dropped, and if it's a tie, both are kept. Either way the user is shown a note explaining what happened, for example: *"Dropped flat_battery: laptop_has_power has stronger evidence."*
 
----
+
 
 ## 6. Explanation and the full pipeline
 
@@ -85,7 +85,7 @@ An expert system should be able to explain its answers, not just give them. Beca
 5. The cause, the recommendations and the explanation are shown (`explanation.py`, `main.py`)
 
 We kept each step in its own file so that the two of us could work on different parts at the same time, and so that each part could be tested on its own. The `diagnose` function takes the "ask" function as an input. In the real program this is the user typing y/n, and in the tests it's a pretend user, so the whole system can be tested automatically.
----
+
 
 ## 7. Testing and evaluation
 
@@ -109,7 +109,7 @@ To evaluate the whole system, we created **24 scenarios**: one pretend user for 
 | Most questions asked | 9 (faulty charger) |
 
 The 100% result shows that every diagnosis can be reached and that the system doesn't invent a diagnosis when there is no evidence. However, these are clean, made-up users who answer perfectly, so this result shows the reasoning works correctly, not how well it would do with real people who might answer unsure or wrongly (see Section 9).
----
+
 
 ## 8. Challenges
 
@@ -119,7 +119,7 @@ The 100% result shows that every diagnosis can be reached and that the system do
 - **Making two people's code fit together.** Vincent's forward chaining returns the fired rules as IDs (like `"P3"`), but my explanation code first expected the full rule. I added a `find_rule` function to look up each rule by its ID, so the two parts work together.
 - **Handing over from backward to forward chaining.** Backward chaining produces a dictionary of yes and no answers, but forward chaining needs a set of known facts. I wrote `yes_answers` to pass only the "yes" facts across.
 - **Git.** Working on the same files at the same time caused merge conflicts, and once a README section was lost during a merge and had to be added again. We learned to always pull before working and to take turns on shared files.
----
+
 
 **Vincent**
 
