@@ -58,3 +58,22 @@ We made three design decisions to keep the number of questions low:
 - **Only the chosen area.** The user picks an area first, so the system only tries to prove the diagnoses in that area, not all 23.
 
 Together these mean the user answers 5.5 questions on average instead of 48.
+
+
+## 5. Forward chaining and conflict resolution
+
+Once the questions are answered, we use **forward chaining** to work out every conclusion. It's data-driven: it starts from the facts the user said "yes" to, and keeps looping over the rules. Any rule whose conditions are all known fires, and its conclusion is added to the facts. This repeats until a full pass adds nothing new. Every rule that fires is recorded in order, which is what the explanation uses later.
+
+**Why use both chaining methods?** Backward chaining is good at asking only the questions needed, but forward chaining is better at finding *everything* that follows from the answers, including in-between findings, every diagnosis and the recommendations. Using backward chaining for asking and forward chaining for reasoning gives us the strengths of both, so our system is a **hybrid**.
+
+**Finding the diagnoses.** After forward chaining, `find_diagnoses` picks out the facts that are diagnoses and sorts them by priority, most urgent first. `find_recommendations` picks out the recommendations that were reached.
+
+**Conflict resolution.** Sometimes two findings contradict each other, for example when a user's answers support both `flat_battery` and `laptop_has_power`. To decide which to keep, we compare their **evidence strength**: the number of conditions in the rule that concluded each one. A rule that needed more matching answers is stronger evidence. The stronger one is kept and the other is dropped, and if it's a tie, both are kept. Either way the user is shown a note explaining what happened, for example: *"Dropped flat_battery: laptop_has_power has stronger evidence."*
+
+---
+TODO. Section 6: explanation and system pipeline
+---
+TODO Section 7: testing and evaluation
+---
+TODO Section 8a: challenges
+---
