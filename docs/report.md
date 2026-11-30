@@ -16,11 +16,33 @@ This report explains how we set up the problem, how the knowledge is stored, how
 
 ## 2. Problem formulation (AIMA approach)
 
-*TODO ()*
+Following the AIMA-inspired framework from our labs, we described the problem like this:
+
+| AIMA element | In our system |
+|---|---|
+| **Problem formulation** | Find the most likely cause of a laptop fault in the area the user chose, using as few questions as possible |
+| **State** | The set of facts known so far: the user's yes/no answers, plus every fact worked out from them by the rules |
+| **Actions** | Ask the user a yes/no question, or fire a rule whose conditions are all true (which adds its conclusion to the state) |
+| **Goal condition** | A diagnosis for the chosen area has been proven (or every option has been ruled out), and its recommendation is reached |
+| **Knowledge representation** | Propositional facts and IF–THEN rules, stored in `data/rules.json` |
+| **Reasoning mechanism** | Backward chaining to choose which questions to ask, forward chaining to work out all the conclusions, then conflict resolution and priorities to pick the answer |
+
+The state only ever grows: a fact is never removed once it's known. This keeps the reasoning simple and makes it easy to explain, because every conclusion can be traced back to the answers that caused it.
+
 
 ## 3. Knowledge base design
 
-*TODO ()*
+
+All of the system's knowledge is stored in one JSON file, `data/rules.json`, which is kept separate from the code. This means rules can be added or changed without touching the Python code. The knowledge base has five parts: **areas**, **questions**, **rules**, **diagnoses** and **recommendations**. In total there are 48 questions, 71 rules, 23 diagnoses and 24 recommendations.
+
+**Rules as chains.** The feedback on our proposal said our scope was too narrow and that we should aim for real diagnostic chains rather than many one-step rules. So we added two more areas (performance and storage), and designed the rules to build on each other: question → in-between finding → diagnosis → recommendation. For example, rule P2 concludes `no_power_reaching_laptop`, rule P3 uses that finding to conclude `faulty_charger`, and rule R2 turns that into a recommendation. 17 of the 23 diagnoses go through an in-between finding like this. All conditions in a rule must be true (AND), and two rules with the same conclusion give two different routes to it (OR), like P3 and P4 both concluding `faulty_charger`.
+
+**Priorities.** Each diagnosis has a priority from 1 to 5, so that the most urgent problem is shown first. Safety risks get the highest priority: a swollen battery is 5 because of the fire risk, and water damage and a failing drive are 4.
+
+**Conflicts.** Each diagnosis has a `conflicts_with` list of facts that contradict it. For example, `flat_battery` conflicts with `laptop_has_power`, because if the lights or fan come on, the battery can't be completely flat.
+
+**Validation.** With 71 rules it's easy to make a typo that silently breaks a chain. So we wrote `validate_knowledge_base`, which checks that every rule condition is a question or another rule's conclusion, that no question is also concluded by a rule, that every diagnosis and recommendation can be reached, that every `conflicts_with` name exists, and that every rule ID is unique. It finds no errors in our final knowledge base.
+
 
 
 ## 4. Backward chaining: choosing the questions
