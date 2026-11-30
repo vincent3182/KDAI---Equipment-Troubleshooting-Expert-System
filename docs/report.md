@@ -86,7 +86,29 @@ An expert system should be able to explain its answers, not just give them. Beca
 
 We kept each step in its own file so that the two of us could work on different parts at the same time, and so that each part could be tested on its own. The `diagnose` function takes the "ask" function as an input. In the real program this is the user typing y/n, and in the tests it's a pretend user, so the whole system can be tested automatically.
 ---
-TODO Section 7: testing and evaluation
+
+## 7. Testing and evaluation
+
+We wrote **24 automated tests** with pytest, and all of them pass:
+
+| Test file | What it checks | Tests |
+|---|---|---|
+| `test_backward_chaining.py` | answers are saved, no question is asked twice, chains are followed, the next rule is tried, and checking stops after the first "no" | 7 |
+| `test_forward_chaining.py` | rules fire in chains, the input isn't changed, priorities, recommendations and conflict resolution | 8 |
+| `test_knowledge_base.py` | the validator passes our rules and catches typos, repeated IDs and unreachable diagnoses | 6 |
+| `test_scenarios.py` | the whole system with pretend users | 3 |
+
+The backward chaining tests use a tiny made-up knowledge base about the weather, so we know exactly which questions should be asked. This made it easy to check things like "cold is never asked once rainy is no".
+
+To evaluate the whole system, we created **24 scenarios**: one pretend user for each of the 23 diagnoses, plus one who answers "no" to everything. Each pretend user only says "yes" to the facts for their fault.
+
+| Measure | Result |
+|---|---|
+| Correct diagnosis | 24 / 24 (100%) |
+| Average questions asked | 5.5 |
+| Most questions asked | 9 (faulty charger) |
+
+The 100% result shows that every diagnosis can be reached and that the system doesn't invent a diagnosis when there is no evidence. However, these are clean, made-up users who answer perfectly, so this result shows the reasoning works correctly, not how well it would do with real people who might answer unsure or wrongly (see Section 9).
 ---
 TODO Section 8a: challenges
 ---
