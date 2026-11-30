@@ -177,8 +177,6 @@ Pick **1 (Power)**, then answer: **y, n, y, y, y**, and **n** to the rest.
 - **Only yes or no:** users can't say "not sure". We could add certainty levels so the system can handle uncertain answers.
 - **Asks about the whole area:** it checks every fault in the chosen area. Asking about the most urgent faults first and stopping early would cut down the questions.
 - **Simple evidence score:** "stronger evidence" just means the rule with more conditions. Giving each rule its own weight would be fairer.
-- **Only tested with pretend users:** the next step would be testing it with real people and real broken laptops.
-
 
 ---
 
