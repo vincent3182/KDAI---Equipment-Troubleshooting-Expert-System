@@ -172,6 +172,18 @@ Pick **1 (Power)**, then answer: **y, n, y, y, y**, and **n** to the rest.
 
 ---
 
+## Challenges we faced
+
+- **Turning simple rules into real chains:** the proposal feedback asked for this, so we redesigned the rules to build up step by step
+- **Keeping 71 rules consistent:** one typo breaks a chain, so we wrote a validator to check every name
+- **Making our two parts fit together:** forward chaining gives rule IDs, so the explanation looks each rule up by its ID
+- **Contradicting answers:** we had to decide which finding to keep, and chose the one with stronger evidence
+- **Git merge conflicts:** we learned to pull first and take turns on shared files
+
+
+
+---
+
 ## What we would improve
 
 - **Only yes or no:** users can't say "not sure". We could add certainty levels so the system can handle uncertain answers.
