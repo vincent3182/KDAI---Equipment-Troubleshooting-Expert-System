@@ -110,7 +110,15 @@ To evaluate the whole system, we created **24 scenarios**: one pretend user for 
 
 The 100% result shows that every diagnosis can be reached and that the system doesn't invent a diagnosis when there is no evidence. However, these are clean, made-up users who answer perfectly, so this result shows the reasoning works correctly, not how well it would do with real people who might answer unsure or wrongly (see Section 9).
 ---
-TODO Section 8a: challenges
+
+## 8. Challenges
+
+**Laurentiu**
+
+- **Understanding recursion in backward chaining.** At first it was hard to follow how the function calls itself for in-between facts. Writing small tests with a weather example helped me see exactly which questions were asked and in what order.
+- **Making two people's code fit together.** Vincent's forward chaining returns the fired rules as IDs (like `"P3"`), but my explanation code first expected the full rule. I added a `find_rule` function to look up each rule by its ID, so the two parts work together.
+- **Handing over from backward to forward chaining.** Backward chaining produces a dictionary of yes and no answers, but forward chaining needs a set of known facts. I wrote `yes_answers` to pass only the "yes" facts across.
+- **Git.** Working on the same files at the same time caused merge conflicts, and once a README section was lost during a merge and had to be added again. We learned to always pull before working and to take turns on shared files.
 ---
 
 **Vincent**
